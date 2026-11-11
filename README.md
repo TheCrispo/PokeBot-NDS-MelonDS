@@ -1,5 +1,7 @@
 # PokéBot NDS — DPPt Enhanced
 
+[简体中文说明](README.zh-CN.md)
+
 <img src='https://i.imgur.com/lHaYC4z.png' width='600px'>
 
 ChatGPT coded the changes.

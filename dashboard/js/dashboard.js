@@ -1,6 +1,14 @@
 let gameTab = 0;
 let gameCount = 0;
 
+const gameInfoLabels = {
+    Name: '训练家姓名',
+    'Trainer ID': '训练家 ID',
+    Map: '地图',
+    Position: '坐标',
+    Phenomenon: '特殊现象'
+};
+
 let recentEncounters;
 let recentTargets;
 
@@ -67,7 +75,7 @@ function displayClientParty(tabIndex, party) {
         // Hide species of unhatched eggs
         if (mon.isEgg) {
             mon.folder = '';
-            mon.name = `~${mon.friendship << 8} Steps Remaining`;
+            mon.name = `约剩 ${mon.friendship << 8} 步`;
         }
 
         const shiny = mon.shinyValue < 8;
@@ -102,7 +110,7 @@ function displayClientGameInfo(tabIndex, clientData) {
     for (const key in clientData.shownValues) {
         fieldTable.append(`
             <div class="d-flex w-full p-10">
-                <div class="w-half"><b>${key}</b></div>
+                <div class="w-half"><b>${gameInfoLabels[key] ?? key}</b></div>
                 <div class="w-half">
                 ${clientData.shownValues[key]}
                 </div>
@@ -143,7 +151,7 @@ function updateClientTabs(clients) {
 
     if (tabCount == 0) {
         tabContainer.empty();
-        const button = buttonTemplate.tmpl({ 'game': 'Load pokebot-nds.lua in an emulator to begin!' })
+        const button = buttonTemplate.tmpl({ 'game': '在模拟器中加载 pokebot-nds.lua 开始使用' })
         button.attr('class', 'btn btn-primary w-full text-truncate')
 
         tabContainer.append(button)

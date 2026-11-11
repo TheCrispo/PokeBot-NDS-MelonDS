@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="auto-scaling-disabled">
+<html lang="zh-CN" class="auto-scaling-disabled">
 
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokéBot NDS</title>
+    <title>PokéBot NDS 简体中文</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Halfmoon/1.0.4/css/halfmoon-variables.css" integrity="sha512-ua2VFI0tK7cQQ5b8xPt8djKW8osl0nwnhgh28hfgYWYlUatSZuVWtsB0sRBM9dwN2Gbcz+YBgrFxW/+7J5Lvew==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdn.jsdelivr.net/npm/jquery-templates@1.0.0/jquery.tmpl.min.js" integrity="sha256-EX43U5s1k9lc6mJ7GoHd3EDBqssRp3x/bBxccLTV99o=" crossorigin="anonymous"></script>
@@ -24,118 +24,117 @@
         <div class="content-wrapper">
             <div class="row-eq-spacing p-20">
                 <div class="input-group" style="height: 28px; float: left; width: 300px;">
-                    <label class="input-group-text">Editing config for</label>
+                    <label class="input-group-text">配置应用范围</label>
                     <select class="form-control h-full" id="editing">
-                        <option value="all">All Games</option>
+                        <option value="all">全部游戏</option>
                     </select>
                 </div>
                 <button class="btn btn-primary ml-auto float-right" id="post-config" onclick="sendConfig()">
                     <i class="fa-solid fa-save"></i>
-                    Save Changes (CTRL+S)
+                    保存设置（Ctrl+S）
                 </button>
             </div>
             <fieldset class="row row-eq-spacing" id="config-form" disabled>
                 <div class="col-6">
                     <div class="card">
-                        <h2 class="content-title">Main</h2>
-                        <label for="mode">Bot Task</label>
+                        <h2 class="content-title">基本设置</h2>
+                        <label for="mode">挂机任务</label>
                         <select class="form-control" id="mode">
-                            <option value="manual">Log only</option>
-                            <optgroup label="Soft Resets">
-                                <option value="starters">Starters</option>
-                                <option value="gift">Gifts</option>
-                                <option value="static_encounters">Static Encounters</option>
-                                <option value="primo_gift">Primo Gift Eggs</option>
-                                <option value="roamers">Roamers</option>
+                            <option value="manual">仅记录</option>
+                            <optgroup label="软重置">
+                                <option value="starters">御三家重置</option>
+                                <option value="gift">赠送宝可梦重置</option>
+                                <option value="static_encounters">固定遭遇重置</option>
+                                <option value="primo_gift">Primo 赠蛋重置</option>
+                                <option value="roamers">游走宝可梦重置</option>
                             </optgroup>
-                            <optgroup label="Standard">
-                                <option value="random_encounters">Random Encounters</option>
-                                <option value="random_encounters_small">Random Encounters (Small)</option>
-                                <option value="daycare_eggs">Egg Hatching</option>
-                                <option value="fishing">Fishing</option>
-                                <option value="headbutt">Headbutt Tree Encounters</option>
-                                <option value="phenomenon_encounters">Phenomenon Encounters</option>
-                                <option value="hidden_grottos">Hidden Grotto Farming</option>
+                            <optgroup label="常规任务">
+                                <option value="random_encounters">随机遇敌</option>
+                                <option value="random_encounters_small">小范围遇敌</option>
+                                <option value="daycare_eggs">自动孵蛋</option>
+                                <option value="fishing">钓鱼</option>
+                                <option value="headbutt">头锤撞树遇敌</option>
+                                <option value="phenomenon_encounters">特殊现象遇敌</option>
+                                <option value="hidden_grottos">隐藏洞穴刷取</option>
                             </optgroup>
-                            <optgroup label="Misc.">
-                                <option value="voltorb_flip">Voltorb Flip</option>
+                            <optgroup label="其他任务">
+                                <option value="voltorb_flip">霹雳电球翻牌</option>
                             </optgroup>
                         </select>
                         <div id="option_moving_encounters">
                             <br>
-                            <label for="move_direction">Movement Method</label>
+                            <label for="move_direction">移动方式</label>
                             <select class="form-control" id="move_direction">
-                                <option value="horizontal">Horizontal</option>
-                                <option value="vertical">Vertical</option>
-                                <option value="spin">Spin (Gen IV)</option>
+                                <option value="horizontal">左右往返</option>
+                                <option value="vertical">上下往返</option>
+                                <option value="spin">原地转向（第四世代）</option>
                             </select>
                         </div>
                         <div id="option_grotto">
                             <br>
-                            <label for="grotto">Grotto Location</label>
+                            <label for="grotto">隐藏洞穴地点</label>
                             <select class="form-control" id="grotto">
-                                <option value="0">Floccesy Ranch</option>
-                                <option value="2">Route 5</option>
-                                <option value="4">Lostlorn Forest</option>
-                                <option value="6">Route 6 (Mistralton Cave)</option>
-                                <option value="8">Route 6 (South)</option>
-                                <option value="10">Route 7</option>
-                                <option value="12">Route 13 (East)</option>
-                                <option value="14">Route 13 (West)</option>
-                                <option value="16">Route 9</option>
-                                <option value="18">Giant Chasm</option>
-                                <option value="20">Route 22</option>
-                                <option value="22">Route 23</option>
-                                <option value="24">Abundant Shrine (South)</option>
-                                <option value="26">Abundant Shrine (Lakeside)</option>
-                                <option value="28">Pinwheel Forest (Inside)</option>
-                                <option value="30">Pinwheel Forest (Outside)</option>
-                                <option value="32">Route 3 (Lakeside)</option>
-                                <option value="34">Route 3 (In Grass)</option>
-                                <option value="36">Route 2</option>
+                                <option value="0">算木牧场</option>
+                                <option value="2">5 号道路</option>
+                                <option value="4">迷幻森林</option>
+                                <option value="6">6 号道路（吹寄洞穴入口）</option>
+                                <option value="8">6 号道路（南侧）</option>
+                                <option value="10">7 号道路</option>
+                                <option value="12">13 号道路（东侧）</option>
+                                <option value="14">13 号道路（西侧）</option>
+                                <option value="16">9 号道路</option>
+                                <option value="18">巨人洞窟</option>
+                                <option value="20">22 号道路</option>
+                                <option value="22">23 号道路</option>
+                                <option value="24">丰饶之祠（南侧）</option>
+                                <option value="26">丰饶之祠（湖边）</option>
+                                <option value="28">矢车森林（内部）</option>
+                                <option value="30">矢车森林（外围）</option>
+                                <option value="32">3 号道路（湖边）</option>
+                                <option value="34">3 号道路（草丛）</option>
+                                <option value="36">2 号道路</option>
                             </select>
                         </div>
                         <div id="option_starters">
                             <br>
-                            <label for="starters">Target Starters
+                            <label for="starters">目标御三家
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">The bot will choose all selected starters an equal
-                                    number of times, cycling through them in order. (Does not apply to HGSS)
+                                <div id="tooltip" role="tooltip">脚本按顺序轮换已勾选的御三家。在《心金／魂银》中，每轮检查三只候选，这组开关不参与筛选。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
                             </label>
                             <div id="starters">
                                 <div class="custom-switch">
                                     <input type="checkbox" id="starter0">
-                                    <label for="starter0">Snivy/Turtwig</label>
+                                    <label for="starter0">藤藤蛇／草苗龟</label>
                                 </div>
                                 <br>
                                 <div class="custom-switch">
                                     <input type="checkbox" id="starter1">
-                                    <label for="starter1">Tepig/Chimchar</label>
+                                    <label for="starter1">暖暖猪／小火焰猴</label>
                                 </div>
                                 <br>
                                 <div class="custom-switch">
                                     <input type="checkbox" id="starter2">
-                                    <label for="starter2">Oshawott/Piplup</label>
+                                    <label for="starter2">水水獭／波加曼</label>
                                 </div>
                             </div>
                         </div>
                         <div id="option_primo">
                             <br>
-                            <label for="words">Secret Phrases</label>
+                            <label for="words">赠蛋暗语</label>
                             <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">Secret phrase the bot should tell to Primo in the Violet City Pokémon Center. Check the linked website to find a phrase that results in an egg for your Trainer ID.
+                                <div id="tooltip" role="tooltip">脚本会在桔梗市的宝可梦中心向 Primo 输入暗语。可通过旁边的工具按训练家 ID 计算赠蛋暗语。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
-                            <a href="https://www.pokewiki.de/Spezial:Geheimcode-Generator?uselang=en" target="_blank"> (calculate)</a>
+                            <a href="https://www.pokewiki.de/Spezial:Geheimcode-Generator?uselang=en" target="_blank"> （计算暗语）</a>
                             <div style="display: block; width: 100%; align-items: center;">
-                                <label for="word1">Question 1.</label>
+                                <label for="word1">第一个问题</label>
                                 <select class="primo-phrase form-control" id="primo1"></select>
                                 <select class="primo-phrase form-control" id="primo2"></select>
                             </div>
                             <div style="display: block; width: 100%; align-items: center;">
-                                <label for="word1">Question 2.</label>
+                                <label for="word1">第二个问题</label>
                                 <select class="primo-phrase form-control" id="primo3"></select>
                                 <select class="primo-phrase form-control" id="primo4"></select>
                             </div>
@@ -143,10 +142,9 @@
                         <br>
                         <div class="custom-switch">
                             <input type="checkbox" id="debug">
-                            <label for="debug">Show debug log
+                            <label for="debug">显示调试日志
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">Outputs extra info to the Lua Console. Useful if you
-                                    need to troubleshoot an issue or collect info for an Issue report.
+                                <div id="tooltip" role="tooltip">在 Lua 控制台显示更多信息，方便排查故障或提交问题报告。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
                             </label>
@@ -156,56 +154,54 @@
                         <h2 class="content-title">Discord</h2>
                         <div class="custom-switch">
                             <input type="checkbox" id="show_status">
-                            <label for="show_status">Enable Discord Activity status on startup</label>
+                            <label for="show_status">启动时显示 Discord 活动状态</label>
                         </div>
                         <br>
                         <div class="custom-switch">
                             <input type="checkbox" id="webhook_enabled">
-                            <label for="webhook_enabled">Enable Webhook
+                            <label for="webhook_enabled">启用 Webhook
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">Sends a message through a Discord Webhook
-                                    when a target Pokémon is encountered
+                                <div id="tooltip" role="tooltip">遇到目标宝可梦时，通过 Discord Webhook 发送消息。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
                             </label>
                         </div>
                         <div id="option_webhook">
                             <br>
-                            <label for="webhook_url">Webhook URL</label>
+                            <label for="webhook_url">Webhook 地址</label>
                             <input id="webhook_url" class="form-control">
                             <br>
                             <button class="btn" id="post-config" onclick="testWebhook()">
                                 <i class="fa fa-paper-plane"></i>
-                                Send Test Message
+                                发送测试消息
                             </button>
                             <br>
                             <br>
-                            <h2 class="content-title">Notifications</h2>
+                            <h2 class="content-title">通知</h2>
                             <div class="custom-switch">
                                 <input type="checkbox" id="ping_user">
-                                <label for="ping_user">Enable Announcement Ping
+                                <label for="ping_user">通知时提及用户或角色
                                     <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                    <div id="tooltip" role="tooltip">Pings a user or role when sending a message upon
-                                        finding a target Pokémon
+                                    <div id="tooltip" role="tooltip">找到目标宝可梦并发送通知时，提及指定用户或角色。
                                         <div id="arrow" data-popper-arrow></div>
                                     </div>
                                 </label>
                             </div>
                             <div id="option_ping_user">
                                 <br>
-                                <label for="user_id">User/Role ID</label>
+                                <label for="user_id">用户或角色 ID</label>
                                 <input id="user_id" class="form-control">
                             </div>
                             <br />
                             <div class="custom-switch">
                               <input type="checkbox" id="encounter_milestones_enable" />
                               <label for="encounter_milestones_enable"
-                                >Enable Pokemon Encounter Milestones
+                                >启用遇敌次数里程碑通知
                               </label>
                             </div>
                             <div id="option_encounter_milestones">
                               <br />
-                              <label for="encounter_milestones_interval">Interval</label>
+                              <label for="encounter_milestones_interval">通知间隔</label>
                               <input
                                 id="encounter_milestones_interval"
                                 style="width: 100px"
@@ -217,12 +213,12 @@
                         </div>
                     </div>
                     <div class="card">
-                        <h2 class="content-title">Other</h2>
+                        <h2 class="content-title">其他设置</h2>
                         <div class="custom-switch">
                             <input type="checkbox" id="focus_mode">
-                            <label for="focus_mode">Focus mode
+                            <label for="focus_mode">专注模式
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">Disables video and sound output on the emulator while active to speed up emulation. Boosts efficiency by 2x-3x in DeSmuME, less effective on BizHawk. 
+                                <div id="tooltip" role="tooltip">关闭模拟器的画面和音频输出以加速运行。实际效果取决于模拟器和设置。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
                             </label>
@@ -230,24 +226,22 @@
                         <br>
                         <div class="custom-switch">
                             <input type="checkbox" id="auto_open_page">
-                            <label for="auto_open_page">Open dashboard page in browser on startup</label>
+                            <label for="auto_open_page">启动时在浏览器中打开面板</label>
                         </div>
                         <br>
-                        <label for="encounter_log_limit">Encounter Log Limit</label>
+                        <label for="encounter_log_limit">遇敌记录保留条数</label>
                         <input id="encounter_log_limit" style="width:100px" min="1" type="number" class="form-control">
                         <br>
-                        <label for="target_log_limit">Target Log Limit</label>
+                        <label for="target_log_limit">目标记录保留条数</label>
                         <input id="target_log_limit" style="width:100px" min="1" type="number" class="form-control">
                     </div>
                     <div class="card">
-                        <h2 class="content-title">Advanced</h2>
+                        <h2 class="content-title">高级设置</h2>
                         <div class="custom-switch">
                             <input type="checkbox" id="ot_override">
-                            <label for="ot_override">TID/SID Override
+                            <label for="ot_override">覆盖 TID／SID
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">Uses a preset TID/SID pair to calculate Shiny Value instead of
-                                    the one present in the current game. Useful for hunting eggs that would be shiny when
-                                    hatched in a different game, especially Manaphy. 
+                                <div id="tooltip" role="tooltip">用指定的 TID／SID 计算异色值，适合筛选在另一份存档里孵化时会出异色的蛋，例如玛纳霏的蛋。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
                             </label>
@@ -264,16 +258,14 @@
                 </div>
                 <div class="col-6">
                     <div class="card">
-                        <h2 class="content-title">Target Pokémon</h2>
-                        <label for="catch">Target traits
+                        <h2 class="content-title">目标宝可梦</h2>
+                        <label for="catch">目标筛选条件
                             <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                            <div id="tooltip" role="tooltip">YAML format. Values are not case-sensitive, but fields are. 
-                                A Pokémon must meet every requirement listed to be considered a target.
-                                <br> • For arrays, only one item must match
-                                <br> • For numbers, matches when (value >= rule)
+                            <div id="tooltip" role="tooltip">使用 YAML，字段名区分大小写。宝可梦须满足所有列出的条件。
+                                <br> • 列表匹配其中一项即可，英文名称按原样填写。
+                                <br> • 数值须大于或等于设定值。
                                 <br><br>
-                                For a full list of traits you can specify, check the pokemon.parse_data definition 
-                                inside pokemon.lua.
+                                可用字段见 pokemon.lua 中的 pokemon.parse_data，例如 speedIV、spAttackIV、ivSum。
                                 <div id="arrow" data-popper-arrow></div>
                             </div>
                         </label>
@@ -283,63 +275,59 @@
                         <br>
                         <div class="custom-switch">
                             <input type="checkbox" id="always_catch_shinies">
-                            <label for="always_catch_shinies">Make exceptions for shiny Pokemon
+                            <label for="always_catch_shinies">异色直接视为目标
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                            <div id="tooltip" role="tooltip">When encountering a shiny Pokémon, ignore the above ruleset and always consider it a target.</div>
+                            <div id="tooltip" role="tooltip">遇到异色宝可梦时，直接视为目标，即使它没达到上面的筛选条件。</div>
                             </label>
                         </div>
                         <br>
                         <div class="custom-switch">
                             <input type="checkbox" id="save_game_after_catch">
-                            <label for="save_game_after_catch">Save game after obtaining a target</label>
+                            <label for="save_game_after_catch">取得目标后在游戏内保存</label>
                         </div>
                         <br>
                         <div class="custom-switch">
                             <input type="checkbox" id="save_pkx">
-                            <label for="save_pkx">Save target Pokémon to file
+                            <label for="save_pkx">导出目标个体文件
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">Saves encountered target Pokémon to a .pk4/.pk5 file in
-                                    the
-                                    project's /user directory. These can be directly imported into PKHeX.
+                                <div id="tooltip" role="tooltip">将遇到的目标宝可梦导出为 .pk4 或 .pk5 文件，存放在项目的 user 目录，可用 PKHeX 打开。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
                             </label>
                         </div>
                     </div>
                     <div class="card">
-                        <h2 class="content-title">Wild Battles</h2>
+                        <h2 class="content-title">野生战斗</h2>
                         <div class="custom-switch">
                             <input type="checkbox" id="battle_non_targets">
-                            <label for="battle_non_targets">Defeat non-targets</label>
+                            <label for="battle_non_targets">击败非目标宝可梦</label>
                         </div>
                         <br>
                         <div class="custom-switch">
                             <input type="checkbox" id="cycle_lead_pokemon">
-                            <label for="cycle_lead_pokemon">Replace lead Pokémon when exhausted</label>
+                            <label for="cycle_lead_pokemon">首发耗尽后轮换</label>
                         </div>
                         <br>
                         <div class="custom-switch">
                             <input type="checkbox" id="thief_wild_items">
-                            <label for="thief_wild_items">Use Thief to steal held items</label>
+                            <label for="thief_wild_items">用「小偷」夺取携带道具</label>
                         </div>
                         <br>
-                        <h2 class="content-title">Auto-Catch</h2>
+                        <h2 class="content-title">自动捕获</h2>
                         <div class="custom-switch">
                             <input type="checkbox" id="auto_catch">
-                            <label for="auto_catch">Auto-catch wild targets</label>
+                            <label for="auto_catch">自动捕获野生目标</label>
                         </div>
                         <div id="option_auto_catch">
                             <br>
                             <div class="custom-switch">
                                 <input type="checkbox" id="subdue_target">
-                                <label for="subdue_target">Subdue Pokémon before catching</label>
+                                <label for="subdue_target">捕获前削弱目标</label>
                             </div>
                             <br>
-                            <label for="pokeball_priority">Poké Ball priority
+                            <label for="pokeball_priority">精灵球优先顺序
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">YAML format array. Specifies the preferred Poké Ball
-                                    type to catch a target with, from highest to lowest priority.
-                                    Entries must match an English Poké Ball name. (Without the 'é' accent)
+                                <div id="tooltip" role="tooltip">用 YAML 列表按优先级从高到低填写精灵球英文名称。Poké 中的 é 要写成 e。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
                             </label>
@@ -347,11 +335,9 @@
                                 style="min-width:120px; max-width:100%; height: 120px;" id="pokeball_priority"
                                 placeholder=""></textarea>
                             <br>
-                            <label for="pokeball_override">Poké Ball override
+                            <label for="pokeball_override">按条件指定精灵球
                                 <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                                <div id="tooltip" role="tooltip">YAML format. Specifies the target traits per Poké Ball
-                                    type the bot will check for in order to use. Traits must always be in a list. Takes
-                                    priority over Poké Ball priority
+                                <div id="tooltip" role="tooltip">用 YAML 为每种精灵球指定适用的目标条件。条件须写成列表，这里的规则优先于上面的精灵球顺序。
                                     <div id="arrow" data-popper-arrow></div>
                                 </div>
                             </label>
@@ -361,16 +347,15 @@
                         </div>
                     </div>
                     <div class="card">
-                        <h2 class="content-title">Pickup</h2>
+                        <h2 class="content-title">捡拾</h2>
                         <div class="custom-switch">
                             <input type="checkbox" id="pickup">
-                            <label for="pickup">Collect Pickup items from party</label>
+                            <label for="pickup">收取队伍通过「捡拾」获得的道具</label>
                         </div>
                         <br>
-                        <label for="pickup_threshold">Pickup threshold
+                        <label for="pickup_threshold">收取门槛
                             <i class="fa fa-info-circle" id="tooltip-icon" aria-describedby="tooltip"></i>
-                            <div id="tooltip" role="tooltip">Number of party Pokémon with Pickup that must find an item
-                                before collection.
+                            <div id="tooltip" role="tooltip">达到这个数量的捡拾宝可梦拿到道具后，脚本才会收取。
                                 <div id="arrow" data-popper-arrow></div>
                             </div>
                         </label>

@@ -21,7 +21,7 @@ class Header extends HTMLElement {
                         <a href="dashboard.html">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa fa-user-circle"></i>
-                                Dashboard
+                                状态面板
                                 <span id="dashboard-badge" class="badge badge-primary translate-middle text-bg-primary px-5">
                                     0
                                 </span>
@@ -32,7 +32,7 @@ class Header extends HTMLElement {
                         <a href="config.html">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa fa-gear"></i>
-                                Config
+                                设置
                             </button>
                         </a>
                     </li>
@@ -40,7 +40,7 @@ class Header extends HTMLElement {
                         <a href="https://github.com/wyanido/pokebot-nds/" target="_blank">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa-brands fa-github"></i>
-                                Github
+                                GitHub
                             </button>
                         </a>
                     </li>
@@ -48,7 +48,7 @@ class Header extends HTMLElement {
                         <a href="https://ko-fi.com/B0B7RMWPP" target="_blank">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa-solid fa-heart"></i>
-                                Donate
+                                支持作者
                             </button>
                         </a>
                     </li>
@@ -81,14 +81,14 @@ function socketServerCommunicate(method, url, callback) {
             const response = http.response;
             callback(null, response);
         } else {
-            callback(method + ' request failed. Status: ' + http.status, null);
+            callback(method + ' 请求失败，HTTP 状态码 ' + http.status, null);
         }
     };
     http.onerror = function () {
         if (!doneOfflineWarning) {
             halfmoon.initStickyAlert({
-                content: 'NOTE: The dashboard cannot be accessed by opening the .html pages directly in the browser. The node backend must be running.',
-                title: "Couldn't reach API endpoint",
+                content: '请先启动 Node.js 后端，再通过 http://localhost:3000/dashboard.html 打开面板。',
+                title: "无法连接面板服务",
                 alertType: 'alert-danger',
                 timeShown: 15000
             })

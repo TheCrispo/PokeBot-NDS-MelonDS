@@ -1,0 +1,38 @@
+# PokéBot NDS 简体中文
+
+这是基于 [TheCrispo 的 PokeBot-NDS-MelonDS](https://github.com/TheCrispo/PokeBot-NDS-MelonDS) 制作的简体中文分支。原项目是 [wyanido 的 PokéBot NDS](https://github.com/wyanido/pokebot-nds)，此处从本地已使用的 TheCrispo 版本 `3be9604` 开始。D／P／Pt 的改动记录见 [MODIFICATIONS.md](MODIFICATIONS.md)。
+
+当前汉化覆盖网页状态面板、设置页、任务选项和常见提示。模拟器中的游戏语言、Lua 控制台输出、面板从游戏读取的精灵名称和地图名称等沿用原版。游戏版本及语言支持沿用分支的兼容情况。
+
+## 启动
+
+准备 Node.js，以及支持本项目 Lua 脚本的模拟器，例如 [TheCrispo 的 melonDS Lua 构建](https://github.com/TheCrispo/melonDS-PokeBot-Lua)。
+
+在本分支的 `dashboard` 目录中打开终端并执行：
+
+```powershell
+npm ci
+npm start
+```
+
+首次运行需要 `npm ci` 安装依赖。之后运行 `npm start` 即可。面板地址为 [http://localhost:3000/dashboard.html](http://localhost:3000/dashboard.html)，设置页地址为 [http://localhost:3000/config.html](http://localhost:3000/config.html)。如已有另一个 PokéBot 面板进程，先退出它，释放 TCP 3000 和 51055。
+
+打开模拟器并载入游戏，在 Lua 控制台加载本分支目录中的 `pokebot-nds.lua`。设置页面可以选择挂机任务和筛选条件。保存后若任务未切换，重新加载 Lua 脚本。首次启动会在本分支目录中生成独立的 `user` 配置和日志。
+
+## 筛选示例
+
+在「设置 → 目标宝可梦 → 目标筛选条件」中使用 YAML。字段名和宝可梦英文名按脚本所用的格式填写。以下示例筛选速度 31、特攻至少 28 的小火焰猴。
+
+```yaml
+name: Chimchar
+speedIV: 31
+spAttackIV: 28
+```
+
+同一组中的条件都必须满足。未填写的个体值不设限制。开启「异色直接视为目标」时，遇到异色会直接命中。
+
+白金、钻石、珍珠和第五世代的「御三家重置」会轮换勾选的御三家。《心金／魂银》每轮读取三只候选，按目标筛选条件判断是否停止。若只刷某一只，可在规则中填写它的英文名。
+
+## 致谢与许可证
+
+保留 wyanido 原项目的 MIT [LICENSE](LICENSE) 和 [LuaSocket 许可证说明](THIRD_PARTY_LUASOCKET_LICENSE.txt)。感谢 TheCrispo 的 D／P／Pt 适配与 melonDS Lua 支持。此源码目录供本地使用或推送到自己的 GitHub Fork，个人运行数据保存在 Git 忽略的 `user` 目录。

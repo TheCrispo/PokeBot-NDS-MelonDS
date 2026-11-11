@@ -42,14 +42,14 @@ function sendConfig() {
     
     if (!error) {
         halfmoon.initStickyAlert({
-            content: 'You may need to restart pokebot-nds.lua for the bot mode to update immediately. Other changes will take effect now.',
-            title: 'Changes saved!',
+            content: '任务切换可能需要重新加载 pokebot-nds.lua。其他设置会立即生效。',
+            title: '设置已保存',
             alertType: 'alert-success',
         })
     } else {
         halfmoon.initStickyAlert({
             content: error,
-            title: 'Changes not saved',
+            title: '设置未保存',
             alertType: 'alert-danger',
         })
     }
@@ -141,7 +141,7 @@ function setEditableGames(clients) {
     const selected = $('#editing').val();
 
     $('#editing').empty()
-    $('#editing').append('<option value="all">All Games</option>')
+    $('#editing').append('<option value="all">全部游戏</option>')
 
     for (var i = 0; i < clients.length; i++) {
         const name = clients[i].version;
