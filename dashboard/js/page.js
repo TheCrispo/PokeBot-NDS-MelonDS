@@ -21,7 +21,7 @@ class Header extends HTMLElement {
                         <a href="dashboard.html">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa fa-user-circle"></i>
-                                状态面板
+                                <span data-i18n-en="Dashboard">状态面板</span>
                                 <span id="dashboard-badge" class="badge badge-primary translate-middle text-bg-primary px-5">
                                     0
                                 </span>
@@ -32,7 +32,7 @@ class Header extends HTMLElement {
                         <a href="config.html">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa fa-gear"></i>
-                                设置
+                                <span data-i18n-en="Config">设置</span>
                             </button>
                         </a>
                     </li>
@@ -48,9 +48,15 @@ class Header extends HTMLElement {
                         <a href="https://ko-fi.com/B0B7RMWPP" target="_blank">
                             <button type="button" class="btn position-relative px-10">
                                 <i class="fa-solid fa-heart"></i>
-                                支持作者
+                                <span data-i18n-en="Donate">支持作者</span>
                             </button>
                         </a>
+                    </li>
+                    <li class="nav-item px-10">
+                        <select id="ui-language" class="form-control" aria-label="Language / 界面语言">
+                            <option value="zh-Hans">简体中文</option>
+                            <option value="en">English</option>
+                        </select>
                     </li>
                 </ul>
                 <div style="position: absolute; right: 15px; display: flex;">
@@ -63,6 +69,10 @@ class Header extends HTMLElement {
                 </div>
             </nav>
             `;
+        const languageSelect = this.querySelector('#ui-language');
+        languageSelect.value = uiLanguage.get();
+        languageSelect.addEventListener('change', () => uiLanguage.set(languageSelect.value));
+        uiLanguage.apply(this);
     }
 }
 
@@ -81,14 +91,17 @@ function socketServerCommunicate(method, url, callback) {
             const response = http.response;
             callback(null, response);
         } else {
-            callback(method + ' 请求失败，HTTP 状态码 ' + http.status, null);
+            callback(method + uiLanguage.text(' 请求失败，HTTP 状态码 ', ' request failed. Status: ') + http.status, null);
         }
     };
     http.onerror = function () {
         if (!doneOfflineWarning) {
             halfmoon.initStickyAlert({
-                content: '请先启动 Node.js 后端，再通过 http://localhost:3000/dashboard.html 打开面板。',
-                title: "无法连接面板服务",
+                content: uiLanguage.text(
+                    '请先启动 Node.js 后端，再通过 http://localhost:3000/dashboard.html 打开面板。',
+                    'Start the Node.js backend and open http://localhost:3000/dashboard.html.'
+                ),
+                title: uiLanguage.text('无法连接面板服务', "Couldn't reach API endpoint"),
                 alertType: 'alert-danger',
                 timeShown: 15000
             })

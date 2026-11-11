@@ -42,14 +42,17 @@ function sendConfig() {
     
     if (!error) {
         halfmoon.initStickyAlert({
-            content: '任务切换可能需要重新加载 pokebot-nds.lua。其他设置会立即生效。',
-            title: '设置已保存',
+            content: uiLanguage.text(
+                '任务切换可能需要重新加载 pokebot-nds.lua。其他设置会立即生效。',
+                'Restart pokebot-nds.lua to change tasks. Other settings take effect immediately.'
+            ),
+            title: uiLanguage.text('设置已保存', 'Changes saved!'),
             alertType: 'alert-success',
         })
     } else {
         halfmoon.initStickyAlert({
             content: error,
-            title: '设置未保存',
+            title: uiLanguage.text('设置未保存', 'Changes not saved'),
             alertType: 'alert-danger',
         })
     }
@@ -141,7 +144,8 @@ function setEditableGames(clients) {
     const selected = $('#editing').val();
 
     $('#editing').empty()
-    $('#editing').append('<option value="all">全部游戏</option>')
+    $('#editing').append('<option value="all" data-i18n-en="All Games">全部游戏</option>')
+    uiLanguage.apply(document.getElementById('editing'));
 
     for (var i = 0; i < clients.length; i++) {
         const name = clients[i].version;

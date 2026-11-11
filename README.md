@@ -1,6 +1,8 @@
 # PokéBot NDS — DPPt Enhanced
 
-[简体中文说明](README.zh-CN.md)
+[简体中文说明](README.zh-Hans.md)
+
+The dashboard supports English and Simplified Chinese (`zh-Hans`). Use the language selector in the navigation bar. Your browser remembers the selection, and switching languages preserves unsaved configuration fields.
 
 <img src='https://i.imgur.com/lHaYC4z.png' width='600px'>
 
