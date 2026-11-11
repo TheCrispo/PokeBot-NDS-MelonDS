@@ -1,5 +1,7 @@
 # PokéBot NDS 简体中文
 
+[中英对照 README / Bilingual README](README.md)
+
 这是基于 [TheCrispo 的 PokeBot-NDS-MelonDS](https://github.com/TheCrispo/PokeBot-NDS-MelonDS) 制作的简体中文分支。原项目是 [wyanido 的 PokéBot NDS](https://github.com/wyanido/pokebot-nds)，此处从本地已使用的 TheCrispo 版本 `3be9604` 开始。D／P／Pt 的改动记录见 [MODIFICATIONS.md](MODIFICATIONS.md)。
 
 面板支持简体中文（`zh-Hans`）和 English，默认显示简体中文。通过导航栏的语言菜单切换，浏览器会记住选择。切换语言会保留尚未保存的表单内容，并同步更新设置页、状态页、任务选项和常见提示。浏览器禁用本地存储时，当页仍可切换语言。
