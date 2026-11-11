@@ -6,9 +6,11 @@
 
 ## 启动
 
-准备 Node.js，以及支持本项目 Lua 脚本的模拟器，例如 [TheCrispo 的 melonDS Lua 构建](https://github.com/TheCrispo/melonDS-PokeBot-Lua)。
+准备支持本项目 Lua 脚本的模拟器，例如 [TheCrispo 的 melonDS Lua 构建](https://github.com/TheCrispo/melonDS-PokeBot-Lua)。
 
-在本分支的 `dashboard` 目录中打开终端并执行：
+Windows 上可以双击本目录的 `start-dashboard.bat`。启动器优先查找与本项目目录同级的 `node-portable`，例如工作区的 `tools/node-portable`，也支持系统 PATH 中已安装的 Node.js 和 npm。首次启动会在缺少依赖时运行 `npm ci`。
+
+也可以在 `dashboard` 目录中用已配置 Node.js 和 npm 的终端手动启动：
 
 ```powershell
 npm ci
