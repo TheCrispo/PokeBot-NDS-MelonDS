@@ -11,6 +11,9 @@ const uiLanguage = (() => {
     }
 
     function apply(root = document) {
+        for (const option of root.querySelectorAll('#language-options button')) {
+            option.setAttribute('aria-pressed', option.value === current);
+        }
         const elements = [...root.querySelectorAll('[data-i18n-en]')];
         if (root.matches?.('[data-i18n-en]')) elements.unshift(root);
 
@@ -33,8 +36,6 @@ const uiLanguage = (() => {
         }
         document.documentElement.lang = current;
         apply();
-        const select = document.getElementById('ui-language');
-        if (select) select.value = current;
     }
 
     document.documentElement.lang = current;

@@ -37,7 +37,7 @@ class Header extends HTMLElement {
                         </a>
                     </li>
                     <li class="nav-item nav-link px-10">
-                        <div class="github-dropdown">
+                        <div class="nav-dropdown">
                             <button type="button" id="github-toggle" class="btn px-10"
                                     data-bs-toggle="dropdown" aria-expanded="false" aria-controls="github-links">
                                 <i class="fa-brands fa-github" aria-hidden="true"></i>
@@ -60,11 +60,23 @@ class Header extends HTMLElement {
                             </div>
                         </div>
                     </li>
-                    <li class="nav-item px-10">
-                        <select id="ui-language" class="form-control" aria-label="Language / 界面语言">
-                            <option value="zh-Hans">简体中文</option>
-                            <option value="en">English</option>
-                        </select>
+                    <li class="nav-item nav-link px-10">
+                        <div class="nav-dropdown">
+                            <button type="button" id="ui-language" class="btn px-10"
+                                    data-bs-toggle="dropdown" aria-expanded="false" aria-controls="language-options">
+                                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                                <span data-i18n-en="English">简体中文</span>
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                            <div id="language-options" class="dropdown-menu" role="group" aria-label="Language / 界面语言">
+                                <button type="button" class="dropdown-item" lang="zh-Hans" value="zh-Hans">
+                                    简体中文 <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="dropdown-item" lang="en" value="en">
+                                    English <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
                     </li>
                 </ul>
                 <div style="position: absolute; right: 15px; display: flex;">
@@ -77,9 +89,12 @@ class Header extends HTMLElement {
                 </div>
             </nav>
             `;
-        const languageSelect = this.querySelector('#ui-language');
-        languageSelect.value = uiLanguage.get();
-        languageSelect.addEventListener('change', () => uiLanguage.set(languageSelect.value));
+        for (const option of this.querySelectorAll('#language-options button')) {
+            option.addEventListener('click', () => {
+                uiLanguage.set(option.value);
+                this.querySelector('#ui-language').focus();
+            });
+        }
         uiLanguage.apply(this);
     }
 }

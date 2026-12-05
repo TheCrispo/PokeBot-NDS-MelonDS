@@ -16,22 +16,46 @@
   align-items: center;
 }
 
-.github-dropdown {
+.nav-dropdown {
   position: relative;
   display: flex;
 }
 
-#github-links {
+.nav-dropdown .dropdown-menu {
   top: calc(100% + 4px);
   right: 0;
 }
 
-#github-links.show {
+.nav-dropdown .dropdown-menu.show {
   visibility: visible;
 }
 
-#github-toggle[aria-expanded="true"] .fa-chevron-down {
+.nav-dropdown [aria-expanded="true"] .fa-chevron-down {
   transform: rotate(180deg);
+}
+
+#ui-language span {
+  display: inline-block;
+  min-width: 4em;
+}
+
+#language-options {
+  min-width: 100%;
+}
+
+#language-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+#language-options [aria-pressed="false"] .fa-check {
+  visibility: hidden;
 }
 
 #shiny {
