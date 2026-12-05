@@ -16,6 +16,19 @@
   align-items: center;
 }
 
+#github-links {
+  top: calc(100% + 4px);
+  right: 0;
+}
+
+#github-links.show {
+  visibility: visible;
+}
+
+#github-toggle[aria-expanded="true"] .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
 #shiny {
   background: linear-gradient(309deg, transparent 0%, rgb(41, 87, 150) 100%);
 }

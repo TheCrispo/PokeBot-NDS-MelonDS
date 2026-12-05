@@ -37,20 +37,28 @@ class Header extends HTMLElement {
                         </a>
                     </li>
                     <li class="nav-item nav-link px-10">
-                        <a href="https://github.com/wyanido/pokebot-nds/" target="_blank">
-                            <button type="button" class="btn position-relative px-10">
-                                <i class="fa-brands fa-github"></i>
+                        <div class="position-relative">
+                            <button type="button" id="github-toggle" class="btn px-10"
+                                    data-bs-toggle="dropdown" aria-expanded="false" aria-controls="github-links">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
                                 GitHub
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                             </button>
-                        </a>
-                    </li>
-                    <li class="nav-item nav-link px-10">
-                        <a href="https://ko-fi.com/B0B7RMWPP" target="_blank">
-                            <button type="button" class="btn position-relative px-10">
-                                <i class="fa-solid fa-heart"></i>
-                                <span data-i18n-en="Donate">支持作者</span>
-                            </button>
-                        </a>
+                            <div id="github-links" class="dropdown-menu" aria-labelledby="github-toggle">
+                                <a class="dropdown-item" href="https://github.com/wairudogisu/PokeBot-NDS-MelonDS-zh-Hans"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <span data-i18n-en="Chinese fork">简体中文分支</span> · wairudogisu
+                                </a>
+                                <a class="dropdown-item" href="https://github.com/TheCrispo/PokeBot-NDS-MelonDS"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <span data-i18n-en="melonDS fork">melonDS 分支</span> · TheCrispo
+                                </a>
+                                <a class="dropdown-item" href="https://github.com/wyanido/pokebot-nds"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <span data-i18n-en="Original project">原始项目</span> · wyanido
+                                </a>
+                            </div>
+                        </div>
                     </li>
                     <li class="nav-item px-10">
                         <select id="ui-language" class="form-control" aria-label="Language / 界面语言">
