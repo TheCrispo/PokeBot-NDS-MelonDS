@@ -146,6 +146,7 @@ function clear_all_inputs()
 end
 
 input = joypad.get()
-held_input = input
+held_input = {}
 
-clear_all_inputs()
+-- Wait for the Dashboard config before writing any emulator inputs.
+-- In melonDS, even an all-released joypad.set table takes over the keyboard.

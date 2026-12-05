@@ -1,2 +1,9 @@
 node_modules
 user
+*.[sS][aA][vV]
+*.[nN][dD][sS]
+*.[dD][mM][pP]
+*.pk[1-9]
+*.dsv
+*.bak
+.env

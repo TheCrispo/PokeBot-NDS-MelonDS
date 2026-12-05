@@ -248,7 +248,8 @@ function decode_scanNumber(s,startPos)
     endPos = endPos + 1
   end
   local stringValue = 'return ' .. string.sub(s,startPos, endPos-1)
-  local stringEval = _VERSION == "Lua 5.4" and load(stringValue) or loadstring(stringValue) -- Compatability fix
+  -- Lua 5.1 uses loadstring; Lua 5.2+ (including 5.5) uses load for strings.
+  local stringEval = (loadstring or load)(stringValue)
   assert(stringEval, 'Failed to scan number [ ' .. stringValue .. '] in JSON string at position ' .. startPos .. ' : ' .. endPos)
   return stringEval(), endPos
 end

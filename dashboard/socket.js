@@ -20,6 +20,8 @@ var encounterRate = 0;
 // Default config
 const configTemplate = {
     mode: "random_encounters",
+    friendship_slot: "1",
+    friendship_target: "220",
     starter0: true,
     starter1: true,
     starter2: true,

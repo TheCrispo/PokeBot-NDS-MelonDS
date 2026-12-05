@@ -5,6 +5,7 @@ const checkboxes = [...configForm.querySelectorAll('input[type="checkbox"]')].ma
 
 let config;
 let loadedPrimoPhrases = false;
+const friendshipDefaults = { friendship_slot: '1', friendship_target: '220' };
 
 function sendConfig() {
     const sendConfigToClients = function() {
@@ -74,6 +75,7 @@ function updateOptionVisibility() {
     $('#option_ot_override').hide();
 
     const mode = $('#mode').val();
+    document.getElementById('option_friendship').hidden = mode !== 'friendship';
 
     switch (mode) {
         case 'starters':
@@ -164,7 +166,7 @@ function populateConfigForm() {
 
     for (var i = 0; i < fields.length; i++) {
         const field = fields[i]
-        $('#' + field).val(config[field])
+        $('#' + field).val(config[field] ?? friendshipDefaults[field])
     }
 
     for (var i = 0; i < checkboxes.length; i++) {

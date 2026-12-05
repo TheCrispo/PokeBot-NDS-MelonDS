@@ -97,6 +97,10 @@ The main script loads the appropriate files from `lua/methods/` for the detected
 
 主脚本会按识别到的游戏加载 `lua/methods/` 中的对应文件，配置与日志保存在 Git 忽略的 `user/` 目录中。
 
+**Manual play (log only)** keeps keyboard control while logging encounters. **Bicycle Friendship Training** supports D/P/Pt and HG/SS. Mount the bicycle on the lane shown in Settings before loading the script. The dashboard uses bundled web assets, and the friendship task logs to the Lua console in Chinese.
+
+**手动模式（仅记录）**保留键盘操作。**骑车刷亲密度**支持《钻石／珍珠／白金》和《心金／魂银》，启动前按设置页的坐标到直道上骑车。面板使用随包提供的网页资源，亲密度任务的 Lua 日志为中文。详细步骤见 [简体中文说明](README.zh-Hans.md)。
+
 ## Language selection / 语言选择
 
 Use the navigation bar's **简体中文 / English** selector. The default is Simplified Chinese, identified as `zh-Hans`. The browser remembers the choice across page navigation and refreshes. When browser storage is unavailable, the selector still works for the current page.
@@ -158,7 +162,7 @@ The bilingual UI has been tested in a browser for language switching, navigation
 ## Credits and license / 致谢与许可证
 
 - **wyanido** created PokéBot NDS. / **wyanido** 创建了原始 PokéBot NDS。
-- **TheCrispo** maintains the D/P/Pt-enhanced melonDS fork and the accompanying Lua-enabled emulator. The upstream README credits ChatGPT for its code changes. / **TheCrispo** 维护 D/P/Pt 增强分支及配套 Lua 模拟器，上游 README 注明其代码改动由 ChatGPT 编写。
+- **TheCrispo** maintains the D/P/Pt-enhanced melonDS fork and the accompanying Lua-enabled emulator. / **TheCrispo** 维护 D/P/Pt 增强分支及配套 Lua 模拟器。
 - The contributors of [BizHawk](https://github.com/TASEmulators/BizHawk) and [DeSmuME](https://github.com/TASEmulators/DeSmuME) provided a basis for the project. / 感谢这些模拟器的贡献者为原项目提供基础。
 - [40 Cakes' Gen III PokéBot](https://github.com/40Cakes/pokebot-gen3) inspired the original project. / 原项目受到 40 Cakes 的第三世代 PokéBot 启发。
 - [evandixon](https://projectpokemon.org/home/profile/183-evandixon/) documented the [NDS Pokémon format](https://projectpokemon.org/home/docs/gen-5/bw-save-structure-r60). / 感谢 evandixon 对 NDS 宝可梦数据格式的研究。

@@ -189,3 +189,5 @@ else
         dofile("lua\\methods\\b2w2.lua")
     end
 end
+-- 亲密度任务在启动时检查游戏和骑行路线。
+dofile("lua\\methods\\friendship.lua")

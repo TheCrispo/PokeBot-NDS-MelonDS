@@ -21,9 +21,15 @@ npm ci
 npm start
 ```
 
-首次运行需要 `npm ci` 安装依赖。之后运行 `npm start` 即可。面板地址为 [http://localhost:3000/dashboard.html](http://localhost:3000/dashboard.html)，设置页地址为 [http://localhost:3000/config.html](http://localhost:3000/config.html)。如已有另一个 PokéBot 面板进程，先退出它，释放 TCP 3000 和 51055。
+首次运行需要 `npm ci` 安装依赖。之后运行 `npm start` 即可。面板默认地址为 [http://localhost:3000/dashboard.html](http://localhost:3000/dashboard.html)，设置页地址为 [http://localhost:3000/config.html](http://localhost:3000/config.html)。如已有另一个 PokéBot 面板进程，先退出它，释放 TCP 3000 和 51055。
 
 打开模拟器并载入游戏，在 Lua 控制台加载本分支目录中的 `pokebot-nds.lua`。设置页面可以选择挂机任务和筛选条件。保存后若任务未切换，重新加载 Lua 脚本。首次启动会在本分支目录中生成独立的 `user` 配置和日志。
+
+### 手动模式和骑车刷亲密度
+
+- **手动模式（仅记录）**保留键盘操作。保存设置后重新加载 Lua，脚本会继续读取和记录遇敌。
+- **骑车刷亲密度**支持《钻石／珍珠／白金》和《心金／魂银》。先把目标宝可梦放入指定队伍位置，再到设置页标出的培育屋直道骑上自行车。保存任务设置并重新加载 Lua。达到目标后脚本停止，游戏进度请自行保存。
+- 面板使用包内的网页资源。首次安装 Node.js 依赖时需要联网。页面可在右上角切换简体中文和英语，亲密度任务的 Lua 控制台消息使用中文。
 
 ## 筛选示例
 
@@ -41,4 +47,4 @@ spAttackIV: 28
 
 ## 致谢与许可证
 
-保留 wyanido 原项目的 MIT [LICENSE](LICENSE) 和 [LuaSocket 许可证说明](THIRD_PARTY_LUASOCKET_LICENSE.txt)。感谢 TheCrispo 的 D／P／Pt 适配与 melonDS Lua 支持。此源码目录供本地使用或推送到自己的 GitHub Fork，个人运行数据保存在 Git 忽略的 `user` 目录。
+保留 wyanido 原项目的 MIT [LICENSE](LICENSE) 和 [LuaSocket 许可证说明](THIRD_PARTY_LUASOCKET_LICENSE.txt)。感谢 TheCrispo 的 D／P／Pt 适配与 melonDS Lua 支持。

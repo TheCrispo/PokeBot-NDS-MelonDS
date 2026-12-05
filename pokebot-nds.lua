@@ -37,13 +37,24 @@ end
 print("---------------------------")
 print("Bot mode set to " .. config.mode)
 
+-- Mode changes require a script restart, just like mode_function above.
+-- Log only must never install melonDS's persistent Lua input override.
+local manual_mode = config.mode == "manual"
+if not manual_mode then
+    clear_all_inputs()
+end
+
 -----------------------------------------------------------------------------
 -- MAIN LOOP
 -----------------------------------------------------------------------------
 while true do
-    joypad.set(input)
+    if not manual_mode then
+        joypad.set(input)
+    end
     process_frame()
-    clear_unheld_inputs()
+    if not manual_mode then
+        clear_unheld_inputs()
+    end
     
     mode_function()
 end

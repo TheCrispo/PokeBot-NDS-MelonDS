@@ -415,8 +415,6 @@ function pokemon.find_best_attacking_move(ally, foe)
                 max_power_index = i
             end
         end
-
-        i = i + 1
     end
 
     return {

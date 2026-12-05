@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/Halfmoon/1.0.4/css/halfmoon-variables.css",
+    "file": "vendor/halfmoon-variables.css",
+    "sha256": "4ca2fbdc8d906bc542cda951ac3fdb9d2d07edf0508899b9ce57e74b6e059fef"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js",
+    "file": "vendor/jquery.min.js",
+    "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/jquery-templates@1.0.0/jquery.tmpl.min.js",
+    "file": "vendor/jquery.tmpl.min.js",
+    "sha256": "117e37539b3593d95cea627b1a81dddc40c1aacb11a77c7f6c1c5c70b4d5f7da"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js",
+    "file": "vendor/popper.min.js",
+    "sha256": "f395875eb5d58c5128c434812cd0a53d438b11536f7fd1577077d8a5c612e1fd"
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js",
+    "file": "vendor/bootstrap.min.js",
+    "sha256": "70c3d690bdc5ce3b9a1527c46044989a3176e610882fa99f4523e75bc395bcce"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/Halfmoon/1.0.4/js/halfmoon.min.js",
+    "file": "vendor/halfmoon.min.js",
+    "sha256": "c9770345b1b7477fd68b633ac54e06d86b3526001cf2edb21bfb444301fcdcb8"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js",
+    "file": "vendor/js-yaml.min.js",
+    "sha256": "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css",
+    "file": "vendor/fontawesome/css/all.min.css",
+    "sha256": "0934b1fc0d3a766d41d3adf5e7a115875e66e98ebba408d965a41cf3d2cb4ab5"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-brands-400.woff2",
+    "file": "vendor/fontawesome/webfonts/fa-brands-400.woff2",
+    "sha256": "faae6fc0aa94cc5bde5076647c817a23206096a1cbeda10d1c6f3d89d6163ed1"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-brands-400.ttf",
+    "file": "vendor/fontawesome/webfonts/fa-brands-400.ttf",
+    "sha256": "003f11541856a649a6c8235c6266c8936224c5d609e51442da24dc5556d14fbf"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-regular-400.woff2",
+    "file": "vendor/fontawesome/webfonts/fa-regular-400.woff2",
+    "sha256": "9169d8be7a8177e5a92a4d04b6de7f6504b938573bf4da5889871c4f376d3849"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-regular-400.ttf",
+    "file": "vendor/fontawesome/webfonts/fa-regular-400.ttf",
+    "sha256": "7d81a1a7cc07e1ab196e40496d3f4359e9759f79d8ec883a46675ee69912950b"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2",
+    "file": "vendor/fontawesome/webfonts/fa-solid-900.woff2",
+    "sha256": "886c86112a804ef1ddd1cb206af4c8c40e34b73c26652ca231404aa35a6b30d9"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.ttf",
+    "file": "vendor/fontawesome/webfonts/fa-solid-900.ttf",
+    "sha256": "cea79b345caf49d6223098b8a2b04d70273e8d7c6b9e3d03cf7f7a267793e9aa"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-v4compatibility.woff2",
+    "file": "vendor/fontawesome/webfonts/fa-v4compatibility.woff2",
+    "sha256": "335fd7d9af58c44df12132fc9fd760b04af779b6d8580beb74ab5672f4526e77"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-v4compatibility.ttf",
+    "file": "vendor/fontawesome/webfonts/fa-v4compatibility.ttf",
+    "sha256": "455e8e7241eece00643d05d78bfb2cee0380d7d58b030db2a5ddf6603f66220e"
+  }
+]
