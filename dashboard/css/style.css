@@ -16,6 +16,11 @@
   align-items: center;
 }
 
+.github-dropdown {
+  position: relative;
+  display: flex;
+}
+
 #github-links {
   top: calc(100% + 4px);
   right: 0;

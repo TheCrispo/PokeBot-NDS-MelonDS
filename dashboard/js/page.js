@@ -37,7 +37,7 @@ class Header extends HTMLElement {
                         </a>
                     </li>
                     <li class="nav-item nav-link px-10">
-                        <div class="position-relative">
+                        <div class="github-dropdown">
                             <button type="button" id="github-toggle" class="btn px-10"
                                     data-bs-toggle="dropdown" aria-expanded="false" aria-controls="github-links">
                                 <i class="fa-brands fa-github" aria-hidden="true"></i>
